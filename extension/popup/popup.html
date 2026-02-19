@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Meeting Minutes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <div class="popup-container">
+        <!-- Header -->
+        <div class="popup-header">
+            <div class="popup-brand">
+                <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+                    <circle cx="14" cy="14" r="13" stroke="url(#pg1)" stroke-width="2" />
+                    <path d="M9 14L12 17L19 10" stroke="url(#pg1)" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <defs>
+                        <linearGradient id="pg1" x1="0" y1="0" x2="28" y2="28">
+                            <stop offset="0%" stop-color="#818cf8" />
+                            <stop offset="100%" stop-color="#c084fc" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="popup-brand-text">AIMeet</span>
+            </div>
+            <span class="popup-version">v1.0</span>
+        </div>
+
+        <!-- Status Section -->
+        <div class="popup-status" id="statusSection">
+            <div class="status-indicator" id="statusIndicator">
+                <div class="status-dot" id="statusDot"></div>
+                <span id="statusText">Ready to record</span>
+            </div>
+        </div>
+
+        <!-- Meeting Info (shown when on Google Meet) -->
+        <div class="popup-meeting-info" id="meetingInfo" style="display:none">
+            <div class="meeting-detail">
+                <span class="meeting-label">Meeting</span>
+                <span class="meeting-value" id="meetingName">—</span>
+            </div>
+            <div class="meeting-detail">
+                <span class="meeting-label">Duration</span>
+                <span class="meeting-value" id="recordingDuration">00:00</span>
+            </div>
+            <div class="meeting-detail">
+                <span class="meeting-label">Participants</span>
+                <span class="meeting-value" id="participantCount">0</span>
+            </div>
+        </div>
+
+        <!-- Main Action Button -->
+        <div class="popup-actions">
+            <button class="action-btn" id="mainActionBtn" onclick="toggleRecording()">
+                <div class="action-btn-icon" id="actionIcon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2a3 3 0 00-3 3v7a3 3 0 006 0V5a3 3 0 00-3-3z" />
+                        <path d="M19 10v2a7 7 0 01-14 0v-2" />
+                        <line x1="12" y1="19" x2="12" y2="23" />
+                        <line x1="8" y1="23" x2="16" y2="23" />
+                    </svg>
+                </div>
+                <span id="actionText">Start Recording</span>
+            </button>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="popup-quick-actions">
+            <button class="quick-btn" onclick="openDashboard()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7" />
+                    <rect x="14" y="3" width="7" height="7" />
+                    <rect x="3" y="14" width="7" height="7" />
+                    <rect x="14" y="14" width="7" height="7" />
+                </svg>
+                Dashboard
+            </button>
+            <button class="quick-btn" onclick="openSettings()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3" />
+                    <path
+                        d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z" />
+                </svg>
+                Settings
+            </button>
+        </div>
+
+        <!-- Live Transcript Preview -->
+        <div class="popup-transcript" id="liveTranscript" style="display:none">
+            <div class="transcript-header">
+                <span>Live Transcript</span>
+                <div class="live-indicator">
+                    <span class="live-dot"></span>
+                    LIVE
+                </div>
+            </div>
+            <div class="transcript-preview" id="transcriptPreview">
+                <p class="transcript-placeholder">Waiting for speech...</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="popup-footer">
+            <span>Powered by Gemini AI & Deepgram</span>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>
